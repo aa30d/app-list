@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App List</string>
+    <string name="search_hint">Search name or package…</string>
+    <string name="hide_system">Hide system apps</string>
+    <string name="show_incompatible_only">Incompatible only</string>
+    <string name="open">Open</string>
+    <string name="settings">Settings</string>
+    <string name="share">Share</string>
+    <string name="refresh">Refresh</string>
+    <string name="no_apps">No apps found</string>
+    <string name="apps_count">%1$d apps</string>
+    <string name="system">System</string>
+    <string name="user">User</string>
+    <string name="compatible">Compatible</string>
+    <string name="incompatible">Incompatible</string>
+    <string name="no_launcher">No launcher activity</string>
+    <string name="share_title">Share APK</string>
+    <string name="share_failed">Could not share APK</string>
+    <string name="copying">Preparing APK…</string>
+    <string name="sort_name">Name A–Z</string>
+    <string name="sort_package">Package A–Z</string>
+    <string name="sort_min_api">Min API ↑</string>
+    <string name="sort_min_api_desc">Min API ↓</string>
+    <string name="sort_target_api">Target API ↑</string>
+    <string name="sort_size">Size ↓</string>
+    <string name="sort_recent">Recently updated</string>
+    <string name="filter_all">All API levels</string>
+    <string name="filter_compatible">Compatible (≤ device)</string>
+    <string name="filter_incompatible">Incompatible (&gt; device)</string>
+    <string name="filter_le_18">Requires API ≤ 18 (4.3)</string>
+    <string name="filter_le_19">Requires API ≤ 19 (4.4)</string>
+    <string name="filter_le_21">Requires API ≤ 21 (5.0)</string>
+    <string name="filter_le_23">Requires API ≤ 23 (6.0)</string>
+    <string name="filter_le_26">Requires API ≤ 26 (8.0)</string>
+    <string name="filter_le_28">Requires API ≤ 28 (9)</string>
+    <string name="filter_le_29">Requires API ≤ 29 (10)</string>
+    <string name="filter_le_30">Requires API ≤ 30 (11)</string>
+    <string name="filter_le_31">Requires API ≤ 31 (12)</string>
+    <string name="filter_le_33">Requires API ≤ 33 (13)</string>
+    <string name="filter_le_34">Requires API ≤ 34 (14)</string>
+    <string name="filter_ge_26">Requires API ≥ 26 (8.0+)</string>
+    <string name="filter_ge_28">Requires API ≥ 28 (9+)</string>
+    <string name="filter_ge_30">Requires API ≥ 30 (11+)</string>
+    <string name="filter_ge_33">Requires API ≥ 33 (13+)</string>
+</resources>

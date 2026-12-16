@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#2196F3</color>
+    <color name="accent_dark">#1565C0</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="divider">#E0E0E0</color>
+    <color name="badge_system">#FF9800</color>
+    <color name="badge_user">#4CAF50</color>
+    <color name="badge_compat">#4CAF50</color>
+    <color name="badge_incompat">#F44336</color>
+</resources>

@@ -1,1 +1,59 @@
-# app-list
+# App List
+
+Lightweight Android app that lists installed apps.
+
+- **Min SDK 18 (Android 4.3)** — runs on very old devices
+- No AndroidX / AppCompat — framework only + `support-v4` for `FileProvider`
+- Tiny APK, fast startup
+
+## Features
+
+- List all installed apps (icon, name, package, version, size)
+- **Filter by required Android / API version**
+  - Spinner: All / Compatible (≤ device) / Incompatible (> device) / Requires API ≤ X / Requires API ≥ X
+  - Each row shows `minSdk`, Android version name, `targetSdk`, size
+  - `Incompatible only` checkbox
+- **Hide system apps** checkbox
+- Search by name or package
+- Sort: Name, Package, Min API ↑/↓, Target API, Size, Recently updated
+- Per-app actions:
+  - **Open** — launch the app
+  - **Settings** — open its page in Settings (`ACTION_APPLICATION_DETAILS_SETTINGS`)
+  - **Share APK** — copy APK to cache and share via `FileProvider` (`ACTION_SEND`)
+- Tap row to open app
+
+## Build
+
+```bash
+./gradlew assembleDebug
+./gradlew assembleRelease
+```
+
+Outputs:
+- `app/build/outputs/apk/debug/app-debug.apk`
+- `app/build/outputs/apk/release/app-release.apk`
+
+### Release signing
+
+By default CI signs release with the debug key so `assembleRelease` works without secrets.
+For production, add `keystore.properties` (git-ignored):
+
+```properties
+storeFile=../release.keystore
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+## CI
+
+GitHub Actions (`.github/workflows/build.yml`) builds debug + release on push/PR and uploads them as artifacts:
+- `app-debug-apk`
+- `app-release-apk`
+- `app-apks-all`
+
+## Tech notes
+
+- `QUERY_ALL_PACKAGES` permission for Android 11+ package visibility
+- `minSdkVersion` read via `PackageInfo.minSdkVersion` on API 24+, via `PackageParser` reflection on older APIs (4.3)
+- Java 8 source, no lambdas/streams for max compatibility
