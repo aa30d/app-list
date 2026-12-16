@@ -40,9 +40,14 @@ jobs:
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           for apk in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk; do
             echo "=== $apk ($(stat -c%s "$apk") bytes)"
-            "$AAPT2" dump badging "$apk" | grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^application-label:"
+            BADGING=$("$AAPT2" dump badging "$apk")
+            echo "$BADGING" | grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^application-label:"
+            echo "$BADGING" | grep -q "^package:name='io.applist'"
+            echo "$BADGING" | grep -q "^sdkVersion:'18'"
+            echo "$BADGING" | grep -q "^targetSdkVersion:'34'"
             "$APKSIGNER" verify --print-certs "$apk" | head -2
           done
+          echo "All APK checks passed: minSdk 18, targetSdk 34, signed"
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
