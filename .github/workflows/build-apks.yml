@@ -41,9 +41,10 @@ jobs:
           for apk in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk; do
             echo "=== $apk ($(stat -c%s "$apk") bytes)"
             BADGING=$("$AAPT2" dump badging "$apk")
-            printf '%s\n' "$BADGING" | grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^application-label:"
+            printf '%s\n' "$BADGING" | grep -E "^package:|^sdkVersion:|^minSdkVersion:|^targetSdkVersion:|^application-label:"
             PKG=$(printf '%s\n' "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
-            MIN=$(printf '%s\n' "$BADGING" | sed -n "s/^sdkVersion:'\([0-9]*\)'.*/\1/p" | head -1)
+            # Newer aapt2 prints minSdkVersion:'N', older prints sdkVersion:'N'
+            MIN=$(printf '%s\n' "$BADGING" | sed -n "s/^\(min\)\?sdkVersion:'\([0-9]*\)'.*/\2/p" | head -1)
             TGT=$(printf '%s\n' "$BADGING" | sed -n "s/^targetSdkVersion:'\([0-9]*\)'.*/\1/p" | head -1)
             echo "parsed: package=$PKG minSdk=$MIN targetSdk=$TGT"
             if [ "$PKG" != "io.applist" ] || [ "$MIN" != "18" ] || [ "$TGT" != "34" ]; then
