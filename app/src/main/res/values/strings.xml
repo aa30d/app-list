@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App List</string>
+
+    <string name="loading">Reading installed apps…</string>
+
+    <string name="action_filter">Filter</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_hide_system">Hide system apps</string>
+
+    <string name="filter_title">Filter</string>
+    <string name="filter_apply">Apply</string>
+    <string name="filter_reset">Reset</string>
+    <string name="min_sdk_label">Required Android version (minSdk)</string>
+    <string name="target_sdk_label">Target API level (targetSdk)</string>
+    <string name="at_least">at least (≥)</string>
+    <string name="at_most">at most (≤)</string>
+    <string name="any">Any</string>
+
+    <string name="open_app">Open app</string>
+    <string name="app_info">App info in settings</string>
+    <string name="share_apk">Share APK</string>
+    <string name="close">Close</string>
+
+    <string name="no_launch">This app has no launchable activity</string>
+    <string name="share_failed">Could not share this APK</string>
+    <string name="settings_failed">Could not open app settings</string>
+
+    <string name="no_apps">No apps installed</string>
+    <string name="no_matches">No apps match the current filters</string>
+
+    <!-- %1$s = requirement phrase, %2$d = target API level -->
+    <string name="row_info">%1$s · Targets API %2$d</string>
+    <string name="req_android">Requires Android %1$s (API %2$d)</string>
+    <string name="req_api_only">Requires API %1$d</string>
+    <string name="req_any">Runs on any Android</string>
+
+    <string name="d_pkg">Package: %1$s</string>
+    <string name="d_ver">Version: %1$s (code %2$d)</string>
+    <string name="d_req">Requires: %1$s</string>
+    <string name="d_tgt">Targets: API %1$d</string>
+    <string name="d_size">APK size: %1$s</string>
+    <string name="d_type_system">Type: System app</string>
+    <string name="d_type_user">Type: User app</string>
+    <string name="d_path">Path: %1$s</string>
+</resources>
