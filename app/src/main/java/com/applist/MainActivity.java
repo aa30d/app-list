@@ -20,7 +20,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.ListView;
+import android.widget.GridView;
 import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -39,7 +39,7 @@ import java.util.List;
 
 public class MainActivity extends Activity implements AppAdapter.AppActionListener {
 
-    private ListView listView;
+    private GridView gridView;
     private EditText searchEdit;
     private Spinner apiFilterSpinner;
     private Spinner sortSpinner;
@@ -89,7 +89,7 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        listView = (ListView) findViewById(R.id.appListView);
+        gridView = (GridView) findViewById(R.id.appGridView);
         searchEdit = (EditText) findViewById(R.id.searchEdit);
         apiFilterSpinner = (Spinner) findViewById(R.id.apiFilterSpinner);
         sortSpinner = (Spinner) findViewById(R.id.sortSpinner);
@@ -104,8 +104,8 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
         setupListeners();
 
         adapter = new AppAdapter(this, filteredApps, this);
-        listView.setAdapter(adapter);
-        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+        gridView.setAdapter(adapter);
+        gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 AppInfo app = (AppInfo) parent.getItemAtPosition(position);

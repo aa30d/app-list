@@ -8,7 +8,7 @@ Lightweight Android app that lists installed apps.
 
 ## Features
 
-- List all installed apps (icon, name, package, version, size)
+- Show installed apps in an adaptive grid (icon, name, package, version, size)
 - **Filter by required Android / API version**
   - Spinner: All / Compatible (≤ device) / Incompatible (> device) / Requires API ≤ X / Requires API ≥ X
   - Each row shows `minSdk`, Android version name, `targetSdk`, size
@@ -16,11 +16,11 @@ Lightweight Android app that lists installed apps.
 - **Hide system apps** checkbox
 - Search by name or package
 - Sort: Name, Package, Min API ↑/↓, Target API, Size, Recently updated
-- Per-app actions:
+- Per-app Actions menu:
   - **Open** — launch the app
   - **Settings** — open its page in Settings (`ACTION_APPLICATION_DETAILS_SETTINGS`)
   - **Share APK** — copy APK to cache and share via `FileProvider` (`ACTION_SEND`)
-- Tap row to open app
+- Tap a grid tile to open the app
 
 ## Build
 

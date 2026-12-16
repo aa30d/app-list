@@ -1,6 +1,8 @@
 package com.applist;
 
 import android.content.Context;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -62,9 +64,7 @@ public class AppAdapter extends BaseAdapter {
             holder.details = (TextView) convertView.findViewById(R.id.appDetails);
             holder.badgeType = (TextView) convertView.findViewById(R.id.badgeType);
             holder.badgeCompat = (TextView) convertView.findViewById(R.id.badgeCompat);
-            holder.openBtn = (Button) convertView.findViewById(R.id.openButton);
-            holder.settingsBtn = (Button) convertView.findViewById(R.id.settingsButton);
-            holder.shareBtn = (Button) convertView.findViewById(R.id.shareButton);
+            holder.actionsBtn = (Button) convertView.findViewById(R.id.actionsButton);
             convertView.setTag(holder);
         } else {
             holder = (ViewHolder) convertView.getTag();
@@ -92,22 +92,22 @@ public class AppAdapter extends BaseAdapter {
             holder.badgeCompat.setBackgroundColor(0xFFF44336);
         }
 
-        holder.openBtn.setOnClickListener(new View.OnClickListener() {
+        holder.actionsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (listener != null) listener.onOpen(app);
-            }
-        });
-        holder.settingsBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (listener != null) listener.onSettings(app);
-            }
-        });
-        holder.shareBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (listener != null) listener.onShare(app);
+                new AlertDialog.Builder(context)
+                        .setTitle(app.label)
+                        .setItems(new CharSequence[]{context.getString(R.string.open),
+                                context.getString(R.string.settings), context.getString(R.string.share)},
+                                new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        if (listener == null) return;
+                                        if (which == 0) listener.onOpen(app);
+                                        else if (which == 1) listener.onSettings(app);
+                                        else listener.onShare(app);
+                                    }
+                                }).show();
             }
         });
 
@@ -121,8 +121,6 @@ public class AppAdapter extends BaseAdapter {
         TextView details;
         TextView badgeType;
         TextView badgeCompat;
-        Button openBtn;
-        Button settingsBtn;
-        Button shareBtn;
+        Button actionsBtn;
     }
 }
