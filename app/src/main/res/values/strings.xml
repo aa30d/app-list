@@ -44,4 +44,7 @@
     <string name="filter_ge_28">Requires API ≥ 28 (9+)</string>
     <string name="filter_ge_30">Requires API ≥ 30 (11+)</string>
     <string name="filter_ge_33">Requires API ≥ 33 (13+)</string>
+    <string name="unknown">Unknown</string>
+    <string name="unknown_size">Unknown size</string>
+    <string name="app_details">Version %1$s • Min API: %2$s (Android %3$s) • Target API: %4$s • %5$s</string>
 </resources>

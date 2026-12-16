@@ -22,6 +22,10 @@ Lightweight Android app that lists installed apps.
   - **Share APK** — copy APK to cache and share via `FileProvider` (`ACTION_SEND`)
 - Tap a grid tile to open the app
 
+## Languages
+
+English and Persian (فارسی) are included. The app follows the device language automatically, with right-to-left layout for Persian.
+
 ## Build
 
 ```bash

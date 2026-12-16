@@ -55,18 +55,28 @@
 
             <CheckBox
                 android:id="@+id/hideSystemCheck"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:text="@string/hide_system"
                 android:textSize="12sp" />
 
             <CheckBox
                 android:id="@+id/incompatibleCheck"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:text="@string/show_incompatible_only"
                 android:textSize="12sp"
                 android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
                 android:id="@+id/countText"

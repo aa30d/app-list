@@ -27,6 +27,7 @@
 
     <TextView
         android:id="@+id/appPackage"
+        android:textDirection="ltr"
         android:layout_width="match_parent"
         android:layout_height="20dp"
         android:gravity="center"

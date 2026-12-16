@@ -74,7 +74,7 @@ public class AppAdapter extends BaseAdapter {
         holder.icon.setImageDrawable(app.icon);
         holder.name.setText(app.label);
         holder.pkg.setText(app.packageName);
-        holder.details.setText(app.getDetailsLine());
+        holder.details.setText(app.getDetailsLine(context));
 
         if (app.isSystem) {
             holder.badgeType.setText(R.string.system);
