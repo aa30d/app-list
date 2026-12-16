@@ -30,7 +30,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.lang.reflect.Field;
+import android.content.res.XmlResourceParser;
+import org.xmlpull.v1.XmlPullParser;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -252,67 +253,30 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
         return result;
     }
 
-    /**
-     * Get minSdkVersion. PackageInfo.minSdkVersion exists on API 24+.
-     * On older APIs use PackageParser reflection (works on 4.3).
-     */
+    /** Read the public field on modern Android; parse uses-sdk on older devices. */
     private int getMinSdk(PackageInfo pi, String apkPath) {
-        // API 24+ direct field
         if (Build.VERSION.SDK_INT >= 24) {
-            try {
-                Field f = PackageInfo.class.getField("minSdkVersion");
-                return f.getInt(pi);
-            } catch (Exception ignored) {}
-        } else {
-            // Try reflection for minSdkVersion field (may exist on some builds)
-            try {
-                Field f = PackageInfo.class.getDeclaredField("minSdkVersion");
-                f.setAccessible(true);
-                return f.getInt(pi);
-            } catch (Exception ignored) {}
+            return pi.applicationInfo.minSdkVersion;
         }
-
-        // Fallback: PackageParser reflection (API < 24, and as last resort)
+        XmlResourceParser xml = null;
         try {
-            return parseMinSdkViaPackageParser(apkPath);
-        } catch (Exception ignored) {}
-
-        return 0; // unknown -> treated as compatible
-    }
-
-    private int parseMinSdkViaPackageParser(String apkPath) throws Exception {
-        Class<?> parserClass = Class.forName("android.content.pm.PackageParser");
-        Object parser = parserClass.newInstance();
-        // parsePackage(File, String, DisplayMetrics, int)
-        java.lang.reflect.Method parseMethod = null;
-        for (java.lang.reflect.Method m : parserClass.getDeclaredMethods()) {
-            if (m.getName().equals("parsePackage")) {
-                parseMethod = m;
-                break;
-            }
-        }
-        if (parseMethod == null) return 0;
-        parseMethod.setAccessible(true);
-        Object pkg = parseMethod.invoke(parser, new File(apkPath), null, null, 0);
-        if (pkg == null) return 0;
-        // Try mMinSdkVersion field
-        try {
-            Field f = pkg.getClass().getField("mMinSdkVersion");
-            return f.getInt(pkg);
-        } catch (Exception e) {
-            try {
-                Field f = pkg.getClass().getDeclaredField("mMinSdkVersion");
-                f.setAccessible(true);
-                return f.getInt(pkg);
-            } catch (Exception e2) {
-                // Try minSdkVersion field name
-                try {
-                    Field f = pkg.getClass().getField("minSdkVersion");
-                    return f.getInt(pkg);
-                } catch (Exception e3) {
-                    return 0;
+            xml = getPackageManager().getResourcesForApplication(pi.applicationInfo)
+                    .getAssets().openXmlResourceParser("AndroidManifest.xml");
+            int event;
+            while ((event = xml.next()) != XmlPullParser.END_DOCUMENT) {
+                if (event == XmlPullParser.START_TAG && "uses-sdk".equals(xml.getName())) {
+                    String ns = "http://schemas.android.com/apk/res/android";
+                    String raw = xml.getAttributeValue(ns, "minSdkVersion");
+                    if (raw == null) return 1;
+                    // Preview codenames cannot be represented as a numeric API.
+                    return xml.getAttributeIntValue(ns, "minSdkVersion", 0);
                 }
             }
+            return 1; // Android's default when uses-sdk is absent
+        } catch (Exception ignored) {
+            return 0; // Unknown, never match a numeric required-API filter
+        } finally {
+            if (xml != null) xml.close();
         }
     }
 
@@ -345,8 +309,8 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
                         break;
                     case FILTER_LE:
                         // Show apps requiring API <= selected (minSdk <= value)
-                        // Unknown (0) counts as compatible / <= all
-                        if (min > apiFilter.value) continue;
+                        // Unknown values must not match a numeric API filter
+                        if (min <= 0 || min > apiFilter.value) continue;
                         break;
                     case FILTER_GE:
                         if (min < apiFilter.value) continue;
@@ -485,14 +449,8 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
                     File outFile = new File(outDir, outName);
                     copyFile(src, outFile);
 
-                    final Uri uri;
-                    try {
-                        uri = FileProvider.getUriForFile(MainActivity.this,
-                                getPackageName() + ".fileprovider", outFile);
-                    } catch (Exception e) {
-                        // Fallback for very old devices: file://
-                        uri = Uri.fromFile(outFile);
-                    }
+                    final Uri uri = FileProvider.getUriForFile(MainActivity.this,
+                            getPackageName() + ".fileprovider", outFile);
 
                     runOnUiThread(new Runnable() {
                         @Override
@@ -502,6 +460,7 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
                                 Intent share = new Intent(Intent.ACTION_SEND);
                                 share.setType("application/vnd.android.package-archive");
                                 share.putExtra(Intent.EXTRA_STREAM, uri);
+                                share.setClipData(android.content.ClipData.newRawUri("APK", uri));
                                 share.putExtra(Intent.EXTRA_TEXT, app.label + " (" + app.packageName + ")");
                                 share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                                 startActivity(Intent.createChooser(share, getString(R.string.share_title)));

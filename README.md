@@ -3,7 +3,7 @@
 Lightweight Android app that lists installed apps.
 
 - **Min SDK 18 (Android 4.3)** — runs on very old devices
-- No AndroidX / AppCompat — framework only + `support-v4` for `FileProvider`
+- No AndroidX / AppCompat — framework only + `support-core-utils` for `FileProvider`
 - Tiny APK, fast startup
 
 ## Features
@@ -55,5 +55,5 @@ GitHub Actions (`.github/workflows/build.yml`) builds debug + release on push/PR
 ## Tech notes
 
 - `QUERY_ALL_PACKAGES` permission for Android 11+ package visibility
-- `minSdkVersion` read via `PackageInfo.minSdkVersion` on API 24+, via `PackageParser` reflection on older APIs (4.3)
+- `minSdkVersion` read via `ApplicationInfo.minSdkVersion` on API 24+, via the APK manifest on older APIs (including 4.3)
 - Java 8 source, no lambdas/streams for max compatibility

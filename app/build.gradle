@@ -69,7 +69,7 @@ android {
 }
 
 dependencies {
-    // Only dependency: support-v4 for FileProvider (share APK).
+    // Only dependency: support-core-utils for FileProvider (share APK).
     // No AppCompat / AndroidX -> tiny APK, runs on API 18+.
-    implementation 'com.android.support:support-v4:28.0.0'
+    implementation 'com.android.support:support-core-utils:28.0.0'
 }
