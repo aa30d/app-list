@@ -41,11 +41,16 @@ jobs:
           for apk in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/app-release.apk; do
             echo "=== $apk ($(stat -c%s "$apk") bytes)"
             BADGING=$("$AAPT2" dump badging "$apk")
-            echo "$BADGING" | grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^application-label:"
-            echo "$BADGING" | grep -q "^package:name='io.applist'"
-            echo "$BADGING" | grep -q "^sdkVersion:'18'"
-            echo "$BADGING" | grep -q "^targetSdkVersion:'34'"
-            "$APKSIGNER" verify --print-certs "$apk" | head -2
+            printf '%s\n' "$BADGING" | grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^application-label:"
+            PKG=$(printf '%s\n' "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+            MIN=$(printf '%s\n' "$BADGING" | sed -n "s/^sdkVersion:'\([0-9]*\)'.*/\1/p" | head -1)
+            TGT=$(printf '%s\n' "$BADGING" | sed -n "s/^targetSdkVersion:'\([0-9]*\)'.*/\1/p" | head -1)
+            echo "parsed: package=$PKG minSdk=$MIN targetSdk=$TGT"
+            if [ "$PKG" != "io.applist" ] || [ "$MIN" != "18" ] || [ "$TGT" != "34" ]; then
+              echo "::error::$apk -> package=$PKG minSdk=$MIN targetSdk=$TGT (want io.applist / 18 / 34)"
+              exit 1
+            fi
+            "$APKSIGNER" verify "$apk"
           done
           echo "All APK checks passed: minSdk 18, targetSdk 34, signed"
 
