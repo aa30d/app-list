@@ -40,6 +40,7 @@ public class ApiLevelHelper {
             case 34: return "14";
             case 35: return "15";
             case 36: return "16";
+            case 37: return "17";
             default:
                 if (api <= 0) return "unknown";
                 return "API " + api;

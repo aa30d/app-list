@@ -19,12 +19,11 @@ public class AppInfo {
     public long apkSize;
     public long installTime;
     public long updateTime;
-    public boolean isCompatible;
 
     public AppInfo() {
     }
 
-    public String getDetailsLine(Context context) {
+    public String[] getDetailChips(Context context) {
         String unknown = context.getString(R.string.unknown);
         BidiFormatter bidi = BidiFormatter.getInstance();
         String version = (versionName != null ? versionName : unknown) + " (" + versionCode + ")";
@@ -33,8 +32,12 @@ public class AppInfo {
         String target = targetSdkVersion > 0 ? String.valueOf(targetSdkVersion) : unknown;
         String size = apkSize > 0 ? Formatter.formatFileSize(context, apkSize)
                 : context.getString(R.string.unknown_size);
-        return context.getString(R.string.app_details, bidi.unicodeWrap(version),
-                bidi.unicodeWrap(min), bidi.unicodeWrap(android), bidi.unicodeWrap(target),
-                bidi.unicodeWrap(size));
+        return new String[]{
+                context.getString(R.string.chip_version, bidi.unicodeWrap(version)),
+                context.getString(R.string.chip_min_api, bidi.unicodeWrap(min)),
+                context.getString(R.string.chip_android, bidi.unicodeWrap(android)),
+                context.getString(R.string.chip_target_api, bidi.unicodeWrap(target)),
+                context.getString(R.string.chip_size, bidi.unicodeWrap(size))
+        };
     }
 }

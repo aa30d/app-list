@@ -61,14 +61,6 @@
                 android:text="@string/hide_system"
                 android:textSize="12sp" />
 
-            <CheckBox
-                android:id="@+id/incompatibleCheck"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:text="@string/show_incompatible_only"
-                android:textSize="12sp"
-                android:layout_marginStart="8dp" />
 
         </LinearLayout>
 
@@ -108,7 +100,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:numColumns="auto_fit"
-            android:columnWidth="152dp"
+            android:columnWidth="144dp"
             android:stretchMode="columnWidth"
             android:horizontalSpacing="8dp"
             android:verticalSpacing="8dp"

@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="300dp"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center_horizontal"
-    android:padding="8dp"
+    android:padding="4dp"
     android:descendantFocusability="blocksDescendants"
     android:background="@drawable/app_tile">
-
     <ImageView
         android:id="@+id/appIcon"
         android:layout_width="48dp"
         android:layout_height="48dp"
+        android:layout_marginTop="4dp"
         android:contentDescription="@null" />
-
     <TextView
         android:id="@+id/appName"
         android:layout_width="match_parent"
@@ -24,53 +23,105 @@
         android:textColor="@color/text_primary"
         android:maxLines="2"
         android:ellipsize="end" />
-
     <TextView
         android:id="@+id/appPackage"
-        android:textDirection="ltr"
         android:layout_width="match_parent"
-        android:layout_height="20dp"
+        android:layout_height="24dp"
+        android:textDirection="ltr"
         android:gravity="center"
         android:textSize="11sp"
         android:textColor="@color/text_secondary"
         android:maxLines="1"
         android:ellipsize="middle" />
-
     <TextView
-        android:id="@+id/appDetails"
+        android:id="@+id/chipVersion"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:textSize="11sp"
-        android:textColor="@color/text_secondary"
-        android:maxLines="4"
-        android:ellipsize="end" />
-
-    <TextView
-        android:id="@+id/badgeType"
-        android:layout_width="match_parent"
-        android:layout_height="24dp"
-        android:gravity="center"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/white" />
-
-    <TextView
-        android:id="@+id/badgeCompat"
-        android:layout_width="match_parent"
-        android:layout_height="24dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:gravity="center"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/white" />
-
-    <Button
-        android:id="@+id/actionsButton"
+        android:textSize="11sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="@color/text_primary"
+        android:background="@drawable/detail_chip" />
+    <TextView
+        android:id="@+id/chipMinApi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textSize="11sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="@color/text_primary"
+        android:background="@drawable/detail_chip" />
+    <TextView
+        android:id="@+id/chipAndroid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textSize="11sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="@color/text_primary"
+        android:background="@drawable/detail_chip" />
+    <TextView
+        android:id="@+id/chipTargetApi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textSize="11sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="@color/text_primary"
+        android:background="@drawable/detail_chip" />
+    <TextView
+        android:id="@+id/chipSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textSize="11sp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:textColor="@color/text_primary"
+        android:background="@drawable/detail_chip" />
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_marginTop="4dp"
-        android:text="@string/actions"
-        android:textSize="12sp" />
+        android:orientation="horizontal">
+        <ImageButton
+            android:id="@+id/openButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:background="?android:attr/selectableItemBackground"
+            android:src="@android:drawable/ic_media_play"
+            android:contentDescription="@string/open" />
+        <ImageButton
+            android:id="@+id/settingsButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:background="?android:attr/selectableItemBackground"
+            android:src="@android:drawable/ic_menu_manage"
+            android:contentDescription="@string/settings" />
+        <ImageButton
+            android:id="@+id/shareButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:background="?android:attr/selectableItemBackground"
+            android:src="@android:drawable/ic_menu_share"
+            android:contentDescription="@string/share" />
+    </LinearLayout>
 </LinearLayout>

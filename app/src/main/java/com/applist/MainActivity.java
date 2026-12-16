@@ -44,7 +44,6 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
     private Spinner apiFilterSpinner;
     private Spinner sortSpinner;
     private CheckBox hideSystemCheck;
-    private CheckBox incompatibleCheck;
     private TextView countText;
     private TextView emptyText;
     private ProgressBar progressBar;
@@ -56,8 +55,6 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
 
     // API filter modes
     private static final int FILTER_ALL = 0;
-    private static final int FILTER_COMPATIBLE = 1;
-    private static final int FILTER_INCOMPATIBLE = 2;
     private static final int FILTER_LE = 3;
     private static final int FILTER_GE = 4;
 
@@ -94,7 +91,6 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
         apiFilterSpinner = (Spinner) findViewById(R.id.apiFilterSpinner);
         sortSpinner = (Spinner) findViewById(R.id.sortSpinner);
         hideSystemCheck = (CheckBox) findViewById(R.id.hideSystemCheck);
-        incompatibleCheck = (CheckBox) findViewById(R.id.incompatibleCheck);
         countText = (TextView) findViewById(R.id.countText);
         emptyText = (TextView) findViewById(R.id.emptyText);
         progressBar = (ProgressBar) findViewById(R.id.progressBar);
@@ -119,23 +115,14 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
     private void setupFilters() {
         apiFilters.clear();
         apiFilters.add(new ApiFilter(FILTER_ALL, 0, getString(R.string.filter_all)));
-        apiFilters.add(new ApiFilter(FILTER_COMPATIBLE, 0, getString(R.string.filter_compatible)));
-        apiFilters.add(new ApiFilter(FILTER_INCOMPATIBLE, 0, getString(R.string.filter_incompatible)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 18, getString(R.string.filter_le_18)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 19, getString(R.string.filter_le_19)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 21, getString(R.string.filter_le_21)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 23, getString(R.string.filter_le_23)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 26, getString(R.string.filter_le_26)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 28, getString(R.string.filter_le_28)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 29, getString(R.string.filter_le_29)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 30, getString(R.string.filter_le_30)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 31, getString(R.string.filter_le_31)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 33, getString(R.string.filter_le_33)));
-        apiFilters.add(new ApiFilter(FILTER_LE, 34, getString(R.string.filter_le_34)));
-        apiFilters.add(new ApiFilter(FILTER_GE, 26, getString(R.string.filter_ge_26)));
-        apiFilters.add(new ApiFilter(FILTER_GE, 28, getString(R.string.filter_ge_28)));
-        apiFilters.add(new ApiFilter(FILTER_GE, 30, getString(R.string.filter_ge_30)));
-        apiFilters.add(new ApiFilter(FILTER_GE, 33, getString(R.string.filter_ge_33)));
+        // Include every API level: Android 1.0 through Android 17 (API 37).
+        for (int api = 1; api <= 37; api++) {
+            String androidVersion = ApiLevelHelper.getAndroidVersionName(api);
+            apiFilters.add(new ApiFilter(FILTER_LE, api,
+                    getString(R.string.filter_max_api, androidVersion, api)));
+            apiFilters.add(new ApiFilter(FILTER_GE, api,
+                    getString(R.string.filter_min_api, androidVersion, api)));
+        }
 
         ArrayAdapter<ApiFilter> apiAdapter = new ArrayAdapter<ApiFilter>(this,
                 android.R.layout.simple_spinner_item, apiFilters);
@@ -175,10 +162,6 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
         });
 
         hideSystemCheck.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) { applyFilters(); }
-        });
-
-        incompatibleCheck.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) { applyFilters(); }
         });
 
@@ -245,7 +228,6 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
                     app.minSdkVersion = 0;
                 }
 
-                app.isCompatible = (app.minSdkVersion <= 0) || (app.minSdkVersion <= Build.VERSION.SDK_INT);
                 result.add(app);
             } catch (Exception ignored) {
             }
@@ -283,14 +265,12 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
     private void applyFilters() {
         String query = searchEdit.getText().toString().trim().toLowerCase();
         boolean hideSystem = hideSystemCheck.isChecked();
-        boolean incompatibleOnly = incompatibleCheck.isChecked();
         ApiFilter apiFilter = (ApiFilter) apiFilterSpinner.getSelectedItem();
         int sortPos = sortSpinner.getSelectedItemPosition();
 
         List<AppInfo> filtered = new ArrayList<AppInfo>();
         for (AppInfo app : allApps) {
             if (hideSystem && app.isSystem) continue;
-            if (incompatibleOnly && app.isCompatible) continue;
 
             if (!query.isEmpty()) {
                 String label = app.label != null ? app.label.toLowerCase() : "";
@@ -301,12 +281,6 @@ public class MainActivity extends Activity implements AppAdapter.AppActionListen
             if (apiFilter != null) {
                 int min = app.minSdkVersion;
                 switch (apiFilter.mode) {
-                    case FILTER_COMPATIBLE:
-                        if (!app.isCompatible) continue;
-                        break;
-                    case FILTER_INCOMPATIBLE:
-                        if (app.isCompatible) continue;
-                        break;
                     case FILTER_LE:
                         // Show apps requiring API <= selected (minSdk <= value)
                         // Unknown values must not match a numeric API filter

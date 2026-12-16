@@ -1,13 +1,11 @@
 package com.applist;
 
 import android.content.Context;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -61,10 +59,17 @@ public class AppAdapter extends BaseAdapter {
             holder.icon = (ImageView) convertView.findViewById(R.id.appIcon);
             holder.name = (TextView) convertView.findViewById(R.id.appName);
             holder.pkg = (TextView) convertView.findViewById(R.id.appPackage);
-            holder.details = (TextView) convertView.findViewById(R.id.appDetails);
-            holder.badgeType = (TextView) convertView.findViewById(R.id.badgeType);
-            holder.badgeCompat = (TextView) convertView.findViewById(R.id.badgeCompat);
-            holder.actionsBtn = (Button) convertView.findViewById(R.id.actionsButton);
+            int[] chipIds = {R.id.chipVersion, R.id.chipMinApi, R.id.chipAndroid,
+                    R.id.chipTargetApi, R.id.chipSize};
+            for (int i = 0; i < chipIds.length; i++) {
+                holder.chips[i] = (TextView) convertView.findViewById(chipIds[i]);
+            }
+            holder.openBtn = (ImageButton) convertView.findViewById(R.id.openButton);
+            holder.settingsBtn = (ImageButton) convertView.findViewById(R.id.settingsButton);
+            holder.shareBtn = (ImageButton) convertView.findViewById(R.id.shareButton);
+            holder.openBtn.setColorFilter(0xFF37474F);
+            holder.settingsBtn.setColorFilter(0xFF37474F);
+            holder.shareBtn.setColorFilter(0xFF37474F);
             convertView.setTag(holder);
         } else {
             holder = (ViewHolder) convertView.getTag();
@@ -74,40 +79,24 @@ public class AppAdapter extends BaseAdapter {
         holder.icon.setImageDrawable(app.icon);
         holder.name.setText(app.label);
         holder.pkg.setText(app.packageName);
-        holder.details.setText(app.getDetailsLine(context));
-
-        if (app.isSystem) {
-            holder.badgeType.setText(R.string.system);
-            holder.badgeType.setBackgroundColor(0xFFFF9800);
-        } else {
-            holder.badgeType.setText(R.string.user);
-            holder.badgeType.setBackgroundColor(0xFF4CAF50);
+        String[] chips = app.getDetailChips(context);
+        for (int i = 0; i < chips.length; i++) {
+            holder.chips[i].setText(chips[i]);
+            holder.chips[i].setContentDescription(chips[i]);
         }
-
-        if (app.isCompatible) {
-            holder.badgeCompat.setText(R.string.compatible);
-            holder.badgeCompat.setBackgroundColor(0xFF4CAF50);
-        } else {
-            holder.badgeCompat.setText(R.string.incompatible);
-            holder.badgeCompat.setBackgroundColor(0xFFF44336);
-        }
-
-        holder.actionsBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                new AlertDialog.Builder(context)
-                        .setTitle(app.label)
-                        .setItems(new CharSequence[]{context.getString(R.string.open),
-                                context.getString(R.string.settings), context.getString(R.string.share)},
-                                new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        if (listener == null) return;
-                                        if (which == 0) listener.onOpen(app);
-                                        else if (which == 1) listener.onSettings(app);
-                                        else listener.onShare(app);
-                                    }
-                                }).show();
+        holder.openBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (listener != null) listener.onOpen(app);
+            }
+        });
+        holder.settingsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (listener != null) listener.onSettings(app);
+            }
+        });
+        holder.shareBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (listener != null) listener.onShare(app);
             }
         });
 
@@ -118,9 +107,9 @@ public class AppAdapter extends BaseAdapter {
         ImageView icon;
         TextView name;
         TextView pkg;
-        TextView details;
-        TextView badgeType;
-        TextView badgeCompat;
-        Button actionsBtn;
+        TextView[] chips = new TextView[5];
+        ImageButton openBtn;
+        ImageButton settingsBtn;
+        ImageButton shareBtn;
     }
 }
